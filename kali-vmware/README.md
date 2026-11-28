@@ -53,3 +53,16 @@ sudo systemctl disable tor
 sudo systemctl start tor
 ```
 
+## 4. El teclado cambia a `latam` y dejan de funcionar `Ctrl + \`, `[` y `]`
+
+En QTerminal me dejó de funcionar `Ctrl + \` para dividir la terminal. Aunque tenía `us,latam` en `/etc/default/keyboard` y XFCE, la sesión se había quedado en el grupo 1 (`latam`), donde la tecla `\` manda `}` y rompe los atajos.
+
+Para regresarlo al momento a teclado ANSI estadounidense (`us`):
+
+```bash
+setxkbmap -model pc104 -layout us
+```
+
+Si no quieres que vuelva a cambiarse solo, deja solo `us` en **Configuración → Teclado → Distribución** en XFCE.
+
+
