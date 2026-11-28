@@ -1,6 +1,6 @@
 # VM Workarounds
 
-Apuntes cortos de problemas que me salen corriendo cualquier distro Linux en máquinas virtuales (VMware Workstation) y cómo los arreglé para no volver a buscarlos desde cero.
+Apuntes cortos de problemas que me salen usando máquinas virtuales (Linux, Windows, etc.) en VMware Workstation y cómo los arreglé para no volver a buscarlos desde cero.
 
 ## Índice
 
