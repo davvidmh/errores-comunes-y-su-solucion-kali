@@ -41,19 +41,7 @@ sudo systemctl start home-kali-Desktop-Compartido.mount
 xfdesktop --reload
 ```
 
-## 3. ProxyChains no conecta de fábrica en Kali
-
-Al correr `proxychains4` por primera vez me fallaba porque trae `socks4 127.0.0.1 9050` por defecto, pero `tor` no viene instalado ni encendido.
-
-Instalé Tor, cambié `/etc/proxychains4.conf` a `dynamic_chain` con `socks5 127.0.0.1 9050` y lo arranco solo cuando lo necesito:
-
-```bash
-sudo apt install -y tor
-sudo systemctl disable tor
-sudo systemctl start tor
-```
-
-## 4. El teclado cambia a `latam` y dejan de funcionar `Ctrl + \`, `[` y `]`
+## 3. El teclado cambia a `latam` y dejan de funcionar `Ctrl + \`, `[` y `]`
 
 En QTerminal me dejó de funcionar `Ctrl + \` para dividir la terminal. Aunque tenía `us,latam` en `/etc/default/keyboard` y XFCE, la sesión se había quedado en el grupo 1 (`latam`), donde la tecla `\` manda `}` y rompe los atajos.
 
@@ -64,5 +52,3 @@ setxkbmap -model pc104 -layout us
 ```
 
 Si no quieres que vuelva a cambiarse solo, deja solo `us` en **Configuración → Teclado → Distribución** en XFCE.
-
-
