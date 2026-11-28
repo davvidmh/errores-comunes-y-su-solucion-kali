@@ -1,0 +1,54 @@
+# Errores comunes en distros Linux sobre VMware
+
+Apuntes rápidos de errores que me fueron saliendo usando distintas distros Linux en VMware Workstation y cómo los arreglé para no volver a perder tiempo.
+
+## 1. El cursor desaparece al entrar a la VM
+
+Metía el mouse en la máquina virtual y el puntero se volvía invisible. En `dmesg` me salía `vmwgfx: [drm] Unknown Cursor Type!`.
+
+Lo arreglé forzando el cursor por software en Xorg. Creé `/etc/X11/xorg.conf.d/20-modesetting-swcursor.conf`:
+
+```text
+Section "Device"
+    Identifier "VMware SVGA"
+    Driver "modesetting"
+    Option "SWcursor" "true"
+EndSection
+```
+
+Después reinicié la sesión gráfica (`lightdm`, `gdm` o `sddm`, según la distro) y volvió a verse:
+
+```bash
+sudo systemctl restart lightdm
+```
+
+## 2. Error en la carpeta compartida del escritorio (`Transport endpoint is not connected`)
+
+Después de hacer una instantánea y reiniciar la sesión gráfica, el escritorio me tiró un error diciendo que la carpeta compartida montada por FUSE no estaba conectada (`Transport endpoint is not connected`).
+
+Resultó que en el archivo `.vmx` de la VM tenía `isolation.tools.hgfs.disable = "TRUE"`, así que VMware había desconectado las carpetas compartidas.
+
+Lo volví a activar desde Windows:
+
+```powershell
+vmrun -T ws enableSharedFolders "ruta\a\mi\vm.vmx"
+```
+
+Y dentro de la VM monté de nuevo la carpeta y recargué el escritorio:
+
+```bash
+sudo mount -a
+xfdesktop --reload
+```
+
+## 3. El teclado cambia a `latam` y dejan de funcionar `Ctrl + \`, `[` y `]`
+
+En la terminal me dejó de funcionar `Ctrl + \` para dividir paneles. Aunque tenía `us,latam` en `/etc/default/keyboard` y en el entorno gráfico, la sesión se había quedado en el grupo 1 (`latam`), donde la tecla `\` manda `}` y rompe los atajos.
+
+Para regresarlo al momento a teclado ANSI estadounidense (`us`):
+
+```bash
+setxkbmap -model pc104 -layout us
+```
+
+Si no quieres que vuelva a cambiarse solo, deja únicamente `us` en la configuración de distribución de teclado de tu escritorio.
