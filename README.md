@@ -1,0 +1,42 @@
+# Errores comunes y su solución en Kali
+
+Apuntes rápidos de errores que me fueron saliendo en mi máquina virtual de Kali Linux (VMware Workstation) y cómo los arreglé para no volver a perder tiempo.
+
+## 1. El cursor desaparece al entrar a la VM
+
+Metía el mouse en Kali y el puntero se volvía invisible. En `dmesg` me salía `vmwgfx: [drm] Unknown Cursor Type!`.
+
+Lo arreglé forzando el cursor por software en Xorg. Creé `/etc/X11/xorg.conf.d/20-modesetting-swcursor.conf`:
+
+```text
+Section "Device"
+    Identifier "VMware SVGA"
+    Driver "modesetting"
+    Option "SWcursor" "true"
+EndSection
+```
+
+Después reinicié la sesión gráfica y volvió a verse:
+
+```bash
+sudo systemctl restart lightdm
+```
+
+## 2. Error en la carpeta compartida del escritorio (`Transport endpoint is not connected`)
+
+Después de hacer una instantánea y reiniciar la sesión gráfica, XFCE me tiró un error al cargar el escritorio diciendo que `/home/kali/Desktop/Compartido` no estaba conectado (`Transport endpoint is not connected`).
+
+Resultó que en el archivo `.vmx` de la VM tenía `isolation.tools.hgfs.disable = "TRUE"`, así que VMware había desconectado las carpetas compartidas.
+
+Lo volví a activar desde Windows:
+
+```powershell
+vmrun -T ws enableSharedFolders "ruta\a\mi\kali.vmx"
+```
+
+Y dentro de Kali monté de nuevo la carpeta y recargué el escritorio:
+
+```bash
+sudo systemctl start home-kali-Desktop-Compartido.mount
+xfdesktop --reload
+```
