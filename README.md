@@ -40,3 +40,16 @@ Y dentro de Kali monté de nuevo la carpeta y recargué el escritorio:
 sudo systemctl start home-kali-Desktop-Compartido.mount
 xfdesktop --reload
 ```
+
+## 3. ProxyChains no conecta de fábrica en Kali
+
+Al correr `proxychains4` por primera vez me fallaba porque trae `socks4 127.0.0.1 9050` por defecto, pero `tor` no viene instalado ni encendido.
+
+Instalé Tor, cambié `/etc/proxychains4.conf` a `dynamic_chain` con `socks5 127.0.0.1 9050` y lo arranco solo cuando lo necesito:
+
+```bash
+sudo apt install -y tor
+sudo systemctl disable tor
+sudo systemctl start tor
+```
+
