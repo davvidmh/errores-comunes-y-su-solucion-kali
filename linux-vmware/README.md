@@ -52,3 +52,20 @@ setxkbmap -model pc104 -layout us
 ```
 
 Si no quieres que vuelva a cambiarse solo, deja únicamente `us` en la configuración de distribución de teclado de tu escritorio.
+
+## Respaldo con instantáneas
+
+1. Apago Linux desde su terminal y espero a que VMware muestre **Powered Off**.
+
+   ```bash
+   sudo poweroff
+   ```
+
+2. En PowerShell copio la carpeta completa de la VM al disco de respaldo y espero a que termine antes de encenderla.
+
+   ```powershell
+   $origen = Read-Host 'Carpeta de la VM que contiene el .vmx'
+   $destino = Read-Host 'Carpeta de respaldos en otro disco'
+   $nombre = Split-Path -Leaf $origen
+   robocopy $origen (Join-Path $destino "$nombre-$(Get-Date -Format yyyyMMdd-HHmmss)") /E /J /R:1 /W:1
+   ```

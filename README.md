@@ -4,4 +4,4 @@ Apuntes cortos de problemas que me salen usando máquinas virtuales (Linux, Wind
 
 ## Índice
 
-- [linux-vmware](./linux-vmware/README.md) — Soluciones para distros Linux en VMware Workstation: cursor invisible (`SWcursor`), carpeta compartida desconectada (`Compartido`) y teclado que cambia solo a `latam`.
+- [linux-vmware](./linux-vmware/README.md) — Cursor invisible, carpeta compartida, distribución del teclado y [respaldo con instantáneas](./linux-vmware/README.md#respaldo-con-instantáneas).
