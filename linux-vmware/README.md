@@ -61,11 +61,17 @@ Si no quieres que vuelva a cambiarse solo, deja únicamente `us` en la configura
    sudo poweroff
    ```
 
-2. En PowerShell copio la carpeta completa de la VM al disco de respaldo y espero a que termine antes de encenderla.
+2. Me quedó una carpeta `.vmx.lck` con la VM apagada. Desde la carpeta de VMware compruebo qué máquinas siguen encendidas.
+
+   ```powershell
+   .\vmrun.exe -T ws list
+   ```
+
+3. Copio la VM con sus instantáneas, omito los bloqueos temporales y espero a que termine antes de encenderla.
 
    ```powershell
    $origen = Read-Host 'Carpeta de la VM que contiene el .vmx'
    $destino = Read-Host 'Carpeta de respaldos en otro disco'
    $nombre = Split-Path -Leaf $origen
-   robocopy $origen (Join-Path $destino "$nombre-$(Get-Date -Format yyyyMMdd-HHmmss)") /E /J /R:1 /W:1
+   robocopy $origen (Join-Path $destino "$nombre-$(Get-Date -Format yyyyMMdd-HHmmss)") /E /J /R:1 /W:1 /XD *.lck /XF *.lck
    ```
