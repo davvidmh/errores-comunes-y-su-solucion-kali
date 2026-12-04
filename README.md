@@ -4,4 +4,4 @@ Apuntes cortos de problemas que me salen usando máquinas virtuales (Linux, Wind
 
 ## Índice
 
-- [linux-vmware](./linux-vmware/README.md) — Cursor invisible, carpeta compartida, distribución del teclado y [respaldo con instantáneas](./linux-vmware/README.md#respaldo-con-instantáneas).
+- [linux-vmware](./linux-vmware/README.md) — Cursor invisible, carpeta compartida, distribución del teclado, [respaldo con instantáneas](./linux-vmware/README.md#respaldo-con-instantáneas) e [historial de Zsh en Kali](./linux-vmware/README.md#historial-de-zsh-en-kali).

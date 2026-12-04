@@ -75,3 +75,16 @@ Si no quieres que vuelva a cambiarse solo, deja únicamente `us` en la configura
    $nombre = Split-Path -Leaf $origen
    robocopy $origen (Join-Path $destino "$nombre-$(Get-Date -Format yyyyMMdd-HHmmss)") /E /J /R:1 /W:1 /XD *.lck /XF *.lck
    ```
+
+## Historial de Zsh en Kali
+
+Para grabar una práctica sin recordar los pasos por el historial, vacié el archivo de historial de Zsh y desactivé su guardado y la recuperación con ↑.
+
+1. Cierro las demás terminales de Zsh para que no vuelvan a escribir su historial al salir.
+2. Desde la carpeta donde guardé [limpiar-historial.sh](./limpiar-historial.sh), dejo de guardar el historial de la sesión actual, ejecuto el script y reinicio Zsh.
+
+   ```zsh
+   unset HISTFILE && sh ./limpiar-historial.sh && exec zsh
+   ```
+
+3. Pulso ↑ en la terminal nueva y compruebo que no recupera comandos.
