@@ -88,3 +88,18 @@ Antes de grabar una práctica, vacío el historial de Zsh de Kali. Los comandos 
    ```
 
 3. Pulso ↑ para comprobar que el historial está vacío. Escribo un comando nuevo y vuelvo a pulsar ↑ para comprobar que lo recupero.
+
+## Wireshark para grabar en Kali
+
+Al grabar una práctica, vi el nombre de mi equipo Windows en un anuncio de red que llegó a Kali por VMware. Preparé un lanzador con un filtro de captura para ese adaptador y un filtro de visualización para el nombre.
+
+1. Identifico mi interfaz de captura en Kali con `ip -br addr` y tomo la MAC y las IP del adaptador VMware correspondiente en Windows.
+2. Desde la carpeta de [wireshark-grabacion.py](./wireshark-grabacion.py), inicio Wireshark desde la terminal. Sustituyo la interfaz y las direcciones de ejemplo por las de mi laboratorio.
+
+   ```bash
+   python3 ./wireshark-grabacion.py eth1 02:00:00:00:00:01 192.0.2.1
+   ```
+
+3. Escribo el nombre cuando me lo pide. La terminal oculta lo que tecleo y Wireshark inicia la captura con los filtros puestos.
+
+El filtro de captura excluye los paquetes del adaptador. El filtro de visualización oculta coincidencias con el nombre en los bytes visibles para Wireshark, por lo que reviso el video y cualquier captura antes de compartirlos.
