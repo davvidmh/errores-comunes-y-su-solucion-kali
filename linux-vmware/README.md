@@ -103,3 +103,32 @@ Al grabar una práctica, vi el nombre de mi equipo Windows en un anuncio de red 
 3. Escribo el nombre cuando me lo pide. La terminal oculta lo que tecleo y Wireshark inicia la captura con los filtros puestos.
 
 El filtro de captura excluye los paquetes del adaptador. El filtro de visualización oculta coincidencias con el nombre en los bytes visibles para Wireshark, por lo que reviso el video y cualquier captura antes de compartirlos.
+
+## QTerminal conserva el zoom al dividir paneles
+
+En QTerminal 2.4.0, después de cambiar el zoom, el panel nuevo arrancaba con el tamaño base de la fuente. El [parche](./qterminal-heredar-zoom.patch) copia la fuente del panel que divido, incluido su tamaño actual. [Código base de QTerminal 2.4.0](https://github.com/lxqt/qterminal/tree/2.4.0)
+
+1. Desde la carpeta de este apunte, descargo el código de QTerminal 2.4.0 y aplico el parche.
+
+   ```bash
+   parche=$(realpath ./qterminal-heredar-zoom.patch)
+   git clone --depth 1 --branch 2.4.0 https://github.com/lxqt/qterminal.git qterminal-zoom
+   cd qterminal-zoom
+   patch -p1 -i "$parche"
+   ```
+
+2. Compilo con `cmake`, `lxqt-build-tools`, `qt6-base-dev`, `qt6-l10n-tools`, `libqtermwidget-dev`, `liblayershellqtinterface-dev`, `libx11-dev` y `libutf8proc-dev`. Si tengo `Qt6LinguistTools` en un directorio de compilación aparte, paso su ruta con `-DQt6LinguistTools_DIR`.
+
+   ```bash
+   cmake -S . -B build -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+   cmake --build build --parallel 4
+   ```
+
+3. Instalo el ejecutable en mi cuenta. En mi copia del lanzador del menú, `Exec` apunta a este mismo binario.
+
+   ```bash
+   install -Dm755 build/qterminal "$HOME/.local/bin/qterminal"
+   "$HOME/.local/bin/qterminal"
+   ```
+
+4. Cambio el zoom y divido el panel hacia el lado y hacia abajo para comprobar que el panel nuevo conserva el tamaño. Probé que heredaba 15 puntos al dividir lado a lado y 13 al dividir arriba y abajo, con 14 como tamaño base.
