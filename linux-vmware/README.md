@@ -78,7 +78,7 @@ Si no quieres que vuelva a cambiarse solo, deja únicamente `us` en la configura
 
 ## Historial de Zsh en Kali
 
-Para grabar una práctica sin recordar los pasos por el historial, vacié el archivo de historial de Zsh y desactivé su guardado y la recuperación con ↑.
+Antes de grabar una práctica, vacío el historial de Zsh de Kali. Los comandos que escribo después vuelven a guardarse y puedo recuperarlos con ↑.
 
 1. Cierro las demás terminales de Zsh para que no vuelvan a escribir su historial al salir.
 2. Desde la carpeta donde guardé [limpiar-historial.sh](./limpiar-historial.sh), dejo de guardar el historial de la sesión actual, ejecuto el script y reinicio Zsh.
@@ -87,4 +87,4 @@ Para grabar una práctica sin recordar los pasos por el historial, vacié el arc
    unset HISTFILE && sh ./limpiar-historial.sh && exec zsh
    ```
 
-3. Pulso ↑ en la terminal nueva y compruebo que no recupera comandos.
+3. Pulso ↑ para comprobar que el historial está vacío. Escribo un comando nuevo y vuelvo a pulsar ↑ para comprobar que lo recupero.
